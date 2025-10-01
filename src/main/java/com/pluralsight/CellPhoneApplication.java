@@ -6,36 +6,57 @@ public class CellPhoneApplication {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        CellPhone myPhone = new CellPhone();
-
-        System.out.print("What is the serial number? ");
-        int serial = scanner.nextInt();
+        CellPhone cellPhone1 = new CellPhone();
+        System.out.println("=== Enter details for Phone 1 ===");
+        System.out.print("Serial Number: ");
+        cellPhone1.setSerialNumber(scanner.nextInt());
         scanner.nextLine();
 
-        System.out.print("What model is the phone? ");
-        String model = scanner.nextLine().trim();
+        System.out.print("Model: ");
+        cellPhone1.setModel(scanner.nextLine().trim());
 
-        System.out.print("Who is the carrier? ");
-        String carrier = scanner.nextLine().trim();
+        System.out.print("Carrier: ");
+        cellPhone1.setCarrier(scanner.nextLine().trim());
 
-        System.out.print("What is the phone number? ");
-        String phoneNumber = scanner.nextLine().trim();
+        System.out.print("Phone Number: ");
+        cellPhone1.setPhoneNumber(scanner.nextLine().trim());
 
-        System.out.print("Who is the owner of the phone? ");
-        String owner = scanner.nextLine().trim();
+        System.out.print("Owner: ");
+        cellPhone1.setOwner(scanner.nextLine().trim());
 
-        myPhone.setSerialNumber(serial);
-        myPhone.setModel(model);
-        myPhone.setCarrier(carrier);
-        myPhone.setPhoneNumber(phoneNumber);
-        myPhone.setOwner(owner);
+        CellPhone cellPhone2 = new CellPhone();
+        System.out.println("\n=== Enter details for Phone 2 ===");
+        System.out.print("Serial Number: ");
+        cellPhone2.setSerialNumber(scanner.nextInt());
+        scanner.nextLine();
+
+        System.out.print("Model: ");
+        cellPhone2.setModel(scanner.nextLine().trim());
+
+        System.out.print("Carrier: ");
+        cellPhone2.setCarrier(scanner.nextLine().trim());
+
+        System.out.print("Phone Number: ");
+        cellPhone2.setPhoneNumber(scanner.nextLine().trim());
+
+        System.out.print("Owner: ");
+        cellPhone2.setOwner(scanner.nextLine().trim());
 
         System.out.println("\n=== Phone Details ===");
-        System.out.println("Serial Number: " + myPhone.getSerialNumber());
-        System.out.println("Model: " + myPhone.getModel());
-        System.out.println("Carrier: " + myPhone.getCarrier());
-        System.out.println("Phone Number: " + myPhone.getPhoneNumber());
-        System.out.println("Owner: " + myPhone.getOwner());
+        display(cellPhone1);
+        display(cellPhone2);
 
+        System.out.println("\n=== Dialing Simulation ===");
+        cellPhone1.dial(cellPhone2.getPhoneNumber());
+        cellPhone2.dial(cellPhone1.getPhoneNumber());
+    }
+
+    public static void display(CellPhone phone) {
+        System.out.println("Owner: " + phone.getOwner());
+        System.out.println("Model: " + phone.getModel());
+        System.out.println("Carrier: " + phone.getCarrier());
+        System.out.println("Phone Number: " + phone.getPhoneNumber());
+        System.out.println("Serial Number: " + phone.getSerialNumber());
+        System.out.println("---------------------------");
     }
 }
