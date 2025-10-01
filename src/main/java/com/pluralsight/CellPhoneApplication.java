@@ -4,51 +4,20 @@ import java.util.Scanner;
 
 public class CellPhoneApplication {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        CellPhone cellPhone1 = new CellPhone();
-        System.out.println("=== Enter details for Phone 1 ===");
-        System.out.print("Serial Number: ");
-        cellPhone1.setSerialNumber(scanner.nextInt());
-        scanner.nextLine();
+        CellPhone cellPhone1 = new CellPhone(1234, "iPhone 15","At&t",  "800-555-1111", "Dana Wyatt");
+        CellPhone cellPhone2 = new CellPhone(5678, "Samsung Galaxy","Verizon", "800-555-2222", "John Londot");
 
-        System.out.print("Model: ");
-        cellPhone1.setModel(scanner.nextLine().trim());
+        CellPhone cellPhone3 = new CellPhone(9999, "Pixel 9","T-Mobile", "800-555-3333", "Mollie Brat");
 
-        System.out.print("Carrier: ");
-        cellPhone1.setCarrier(scanner.nextLine().trim());
-
-        System.out.print("Phone Number: ");
-        cellPhone1.setPhoneNumber(scanner.nextLine().trim());
-
-        System.out.print("Owner: ");
-        cellPhone1.setOwner(scanner.nextLine().trim());
-
-        CellPhone cellPhone2 = new CellPhone();
-        System.out.println("\n=== Enter details for Phone 2 ===");
-        System.out.print("Serial Number: ");
-        cellPhone2.setSerialNumber(scanner.nextInt());
-        scanner.nextLine();
-
-        System.out.print("Model: ");
-        cellPhone2.setModel(scanner.nextLine().trim());
-
-        System.out.print("Carrier: ");
-        cellPhone2.setCarrier(scanner.nextLine().trim());
-
-        System.out.print("Phone Number: ");
-        cellPhone2.setPhoneNumber(scanner.nextLine().trim());
-
-        System.out.print("Owner: ");
-        cellPhone2.setOwner(scanner.nextLine().trim());
-
-        System.out.println("\n=== Phone Details ===");
         display(cellPhone1);
         display(cellPhone2);
+        display(cellPhone3);
 
         System.out.println("\n=== Dialing Simulation ===");
         cellPhone1.dial(cellPhone2.getPhoneNumber());
-        cellPhone2.dial(cellPhone1.getPhoneNumber());
+        cellPhone2.dial(cellPhone3);
+        cellPhone3.dial(cellPhone1);
     }
 
     public static void display(CellPhone phone) {
